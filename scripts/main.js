@@ -133,19 +133,13 @@ document.querySelector('form').addEventListener('submit', function(e) {
 
 // Создание кнопки управления музыкой
 const musicButton = document.createElement('button');
-musicButton.textContent = '🎵 Включить музыку';
+musicButton.textContent = '🎵';
 // Стилизация музыкальной кнопки
+musicButton.style.background = 'rgb(180, 255, 0)';
 musicButton.style.position = 'fixed';
-musicButton.style.bottom = '10px';
+musicButton.style.top = '10px';
 musicButton.style.left = '10px';
 musicButton.style.zIndex = '1000';
-musicButton.style.padding = '10px 15px';
-musicButton.style.background = 'rgb(180, 255, 0)';
-musicButton.style.color = '#a566b6';
-musicButton.style.border = 'none';
-musicButton.style.borderRadius = '8px';
-musicButton.style.cursor = 'pointer';
-musicButton.style.fontWeight = 'bold';
 document.body.appendChild(musicButton);
 
 let audio = null; // Переменная для аудио элемента
@@ -162,19 +156,17 @@ musicButton.addEventListener('click', async function() {
         
         if (audio.paused) {
             await audio.play(); // Воспроизведение музыки
-            musicButton.textContent = '🔇 Выключить';
+            musicButton.textContent = '🔇';
             musicButton.style.background = 'rgb(255, 120, 245)';
-            musicButton.style.color = 'white';
         } else {
             audio.pause(); // Пауза музыки
-            musicButton.textContent = '🎵 Включить';
+            musicButton.textContent = '🎵';
             musicButton.style.background = 'rgb(180, 255, 0)';
-            musicButton.style.color = '#a566b6';
         }
     } catch (error) {
         // Обработка ошибок воспроизведения
         console.error('Ошибка с аудио:', error);
-        musicButton.textContent = '❌ Ошибка';
+        musicButton.textContent = '❌';
         musicButton.style.background = '#ccc';
     }
 });
